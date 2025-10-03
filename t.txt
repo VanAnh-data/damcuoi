@@ -1,0 +1,88 @@
+    <!-- Section RSVP -->
+    <form id="rsvpForm" class="rsvp-form">
+        <h2 class="invitation-title">Hãy xác nhận sự tham dự</h2>
+        
+        <p class="rsvp-text">Chúng tôi rất mong được chào đón bạn trong ngày trọng đại này!<br>
+            Vui lòng xác nhận sự tham dự của bạn.</p>
+        <input type="text" name="name" placeholder="Tên của bạn" required>
+        <input type="number" name="guests" placeholder="Số lượng khách" min="1" max="10" required>
+        <input type="email" name="email" placeholder="Email của bạn" required>
+        <textarea name="message" placeholder="Lời nhắn (tùy chọn)"></textarea>
+        <button type="submit">Gửi RSVP</button>
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Date du mariage - 19 Octobre 2025 à 12:00
+            const weddingDate = new Date('October 19, 2025 12:00:00').getTime();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                // Calculs du temps
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Mise à jour de l'affichage
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+                // Si le compte à rebours est terminé
+                if (distance < 0) {
+                    clearInterval(countdownTimer);
+                    document.getElementById('countdownTimer').innerHTML = `
+                            <div style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                                <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+                                <div style="font-size: 2rem; color: var(--primary-color); font-family: 'Dancing Script', cursive;">
+                                    Le grand jour est arrivé !
+                                </div>
+                            </div>
+                        `;
+                }
+            }
+
+            // Mise à jour immédiate
+            updateCountdown();
+
+            // Mise à jour toutes les secondes
+            const countdownTimer = setInterval(updateCountdown, 1000);
+
+            // Animation des chiffres
+            const countdownNumbers = document.querySelectorAll('.countdown-number');
+            countdownNumbers.forEach(number => {
+                number.addEventListener('DOMSubtreeModified', function () {
+                    this.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+    <script>
+        document.getElementById("rsvpForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const formData = {
+                name: this.name.value,
+                guests: this.guests.value,
+                email: this.email.value,
+                message: this.message.value
+            };
+
+            const res = await fetch("http://localhost:5000/api/rsvp", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData)
+            });
+
+            const data = await res.json();
+            alert(data.message);
+            this.reset();
+        });
+    </script>
