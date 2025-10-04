@@ -52,62 +52,75 @@
         }
 
         .hero {
-            min-height: 80vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-image: url('image/LCA01333.JPG');
-            background-size: cover;
-            background-position: center;
-            position: relative;
-            color: white;
-            text-align: center;
-            overflow: hidden;
-        }
+    width: 100%;
+    min-height: 80vh; /* Hauteur par défaut pour les écrans moyens */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('image/LCA01333.JPG');
+    background-size: cover;           /* L’image couvre tout l’écran sans déformation */
+    background-position: center;      /* Centre l’image */
+    background-repeat: no-repeat;
+    background-attachment: scroll;    /* Fixe le défilement sur mobile (meilleure compatibilité) */
+    position: relative;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    transition: all 0.5s ease-in-out;
+}
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
+/* Couche d’assombrissement pour lisibilité du texte */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    
+    z-index: 1;
+}
 
-        }
+.hero h1 {
+    position: relative;
+    z-index: 2;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(36px, 8vw, 72px);
+    font-weight: 700;
+    color: var(--primary-color);
+    top : -70px;
+    margin: 0;
+    animation: fadeInDown 1.5s ease forwards;
+}
 
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 300;
-            text-align: center;
-            margin-bottom: 1.5rem;
-            color: var(--primary-color);
-            position: relative;
-            top: -200px;
-            font-family: 'Dancing Script', cursive;
-            font-size: clamp(38px, 8vw, 72px);
-            font-weight: 700;
-            margin: 0;
-            animation: fadeInDown 1.5s ease forwards;
-        }
+/* ✅ Adaptation à différentes tailles d’écran */
+@media (max-width: 1024px) {
+    .hero {
+        min-height: 70vh;
+        background-position: center top; /* remonte un peu l’image sur tablette */
+    }
+}
 
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-50px);
-            }
+@media (max-width: 768px) {
+    .hero {
+        min-height: 60vh;
+        background-position: center top;
+        background-attachment: scroll; /* améliore la compatibilité mobile */
+    }
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+    .hero h1 {
+        font-size: clamp(28px, 7vw, 48px);
+    }
+}
 
-        .hero h1 span {
-            display: inline-block;
-            margin: 0 1rem;
-            font-family: 'Dancing Script', cursive;
-            font-size: clamp(28px, 8vw, 72px);
-            font-weight: 700;
-            color: var(--primary-color);
-            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-        }
+@media (max-width: 480px) {
+    .hero {
+        min-height: 50vh;
+        background-position: center top;
+    }
+
+   ero h1 {
+        font-size: clamp(24px, 6vw, 40px);
+        padding: 0 10px;
+    }
+}
 
         section {
             padding: 60px 20px;
@@ -196,8 +209,8 @@
         .calendar td.heart-day::after {
             content: '❤';
             position: absolute;
-            top: 50%;
-            left: 50%;
+            top: 20%;
+            left: 30%;
             transform: translate(-50%, -50%);
             font-size: 20px;
             color: var(--primary-color);
